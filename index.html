@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Glass Bingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🚨 Break Glass Bingo 🚨</h1>
+            <p>Emergency situations that require immediate action!</p>
+        </header>
+
+        <div class="nickname-section">
+            <label for="nickname">Enter your nickname:</label>
+            <input type="text" id="nickname" placeholder="Your nickname" maxlength="20">
+            <button id="setNickname">Set Nickname</button>
+        </div>
+
+        <div class="game-info">
+            <div class="current-player">
+                <span>Current Player: <strong id="currentPlayer">Not set</strong></span>
+            </div>
+            <div class="crossed-count">
+                <span>Crossed off: <span id="crossedCount">0</span>/25</span>
+            </div>
+        </div>
+
+        <div class="bingo-card" id="bingoCard">
+            <div class="bingo-header">
+                <div class="letter">B</div>
+                <div class="letter">I</div>
+                <div class="letter">N</div>
+                <div class="letter">G</div>
+                <div class="letter">O</div>
+            </div>
+            <div class="bingo-grid" id="bingoGrid">
+                <!-- Grid cells will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div class="winner-overlay" id="winnerOverlay">
+            <div class="winner-content">
+                <h2>🎉 BINGO! 🎉</h2>
+                <p>Winner: <span id="winnerName"></span></p>
+                <button id="resetGame">Play Again</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="resetGame2">Reset Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
