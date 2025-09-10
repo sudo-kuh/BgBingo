@@ -31,7 +31,8 @@ class BreakGlassBingo {
                 "BG account maar is eigenlijk shared admin account", "Changed configs directly in prod", "MFA kwijt",
                 "Gebruiker heet Arie", "Wekelijkse test", "Ik heb alleen gekeken, niet geopend",
                 "Ik heb alleen gekeken, niet gewijzigd", "Ik heb alleen gekeken, niet gekopiëerd", "Pfsh, we doen het altijd zo",
-                "Needed to check a setting", "Assumed security would see the alert anyway", "Het was DNS"
+                "Needed to check a setting", "Assumed security would see the alert anyway", "Het was DNS", "Ik ben nieuw hier, niemand heeft het me verteld",
+                "Ik heb nog geen eigen admin account", "Ik dacht dat dat kon", "We zijn de documentatie kwijt"
             ];
         }
     }
@@ -119,10 +120,71 @@ class BreakGlassBingo {
     }
 
     checkWin() {
-        // Check if all 25 cells are crossed
-        if (this.crossedCells.size === 25) {
+        // Check for complete rows (5x5 grid)
+        const gridSize = 5;
+
+        // Check horizontal rows
+        for (let row = 0; row < gridSize; row++) {
+            let rowComplete = true;
+            for (let col = 0; col < gridSize; col++) {
+                const index = row * gridSize + col;
+                if (!this.crossedCells.has(index)) {
+                    rowComplete = false;
+                    break;
+                }
+            }
+            if (rowComplete) {
+                this.gameWon = true;
+                this.showWinner();
+                return;
+            }
+        }
+
+        // Check vertical columns
+        for (let col = 0; col < gridSize; col++) {
+            let colComplete = true;
+            for (let row = 0; row < gridSize; row++) {
+                const index = row * gridSize + col;
+                if (!this.crossedCells.has(index)) {
+                    colComplete = false;
+                    break;
+                }
+            }
+            if (colComplete) {
+                this.gameWon = true;
+                this.showWinner();
+                return;
+            }
+        }
+
+        // Check diagonal (top-left to bottom-right)
+        let diag1Complete = true;
+        for (let i = 0; i < gridSize; i++) {
+            const index = i * gridSize + i;
+            if (!this.crossedCells.has(index)) {
+                diag1Complete = false;
+                break;
+            }
+        }
+        if (diag1Complete) {
             this.gameWon = true;
             this.showWinner();
+            return;
+        }
+
+        // Check diagonal (top-right to bottom-left)
+        let diag2Complete = true;
+        for (let i = 0; i < gridSize; i++) {
+            const index = i * gridSize + (gridSize - 1 - i);
+            if (!this.crossedCells.has(index)) {
+                diag2Complete = false;
+                break;
+            }
+        }
+        if (diag2Complete) {
+            this.gameWon = true;
+            this.showWinner();
+            return;
         }
     }
 
