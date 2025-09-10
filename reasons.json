@@ -1,0 +1,37 @@
+[
+    [
+        "Ja maar productie",
+        "Ik wist niet dat ik iemand moest informeren",
+        "Ja dat was ik, Nee ik heb geen motivatie",
+        "Ik klikte er per ongeluk op",
+        "Ik gebruik altijd dit account"
+    ],
+    [
+        "Wachten op JIT duurde te lang",
+        "Ticket? Informeren?",
+        "Maar ik ben admin, ik heg geen toestemming nodig",
+        "Ik hoor deze rechten zelf te hebben",
+        "Free Space – Totally Legit Emergency"
+    ],
+    [
+        "Slack was down / email bounced",
+        "Ik moest ff wat testen",
+        "BG account maar is eigenlijk shared admin account",
+        "Changed configs directly in prod",
+        "MFA kwijt"
+    ],
+    [
+        "Gebruiker heet Arie",
+        "Wekelijkse test",
+        "Ik heb alleen gekeken, niet geopend",
+        "Ik heb alleen gekeken, niet gewijzigd",
+        "Ik heb alleen gekeken, niet gekopiëerd”"
+    ],
+    [
+        "We moesten pw rotation doen",
+        "Pfsh, we doen het altijd zo",
+        "Needed to check a setting ‘just for a sec’",
+        "Assumed security would see the alert anyway",
+        "Compliance audit coming, had to look"
+    ]
+]
